@@ -1,0 +1,469 @@
+<html>
+  <head>
+    <title>Great Expectations Validation Report</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 30px;
+      }
+      h1,
+      h2 {
+        color: #234;
+      }
+      table {
+        border-collapse: collapse;
+        width: 60%;
+      }
+      td,
+      th {
+        border: 1px solid #ccc;
+        padding: 10px;
+      }
+      pre {
+        background: #f2f2f2;
+        padding: 15px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Data Quality Validation Report</h1>
+    <p><b>Dataset:</b> sales_data.csv</p>
+    <p><b>Tool:</b> Great Expectations 1.25.0</p>
+
+    <h2>Original Dataset Results</h2>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td>Evaluated</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Passed</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Failed</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>Success Rate</td>
+        <td>100.0%</td>
+      </tr>
+    </table>
+
+    <h2>Test Dataset Results</h2>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td>Evaluated</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>Passed</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>Failed</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td>Success Rate</td>
+        <td>62.5%</td>
+      </tr>
+    </table>
+
+    <h2>Original Validation Details</h2>
+    <pre>
+{
+    "success": true,
+    "statistics": {
+        "evaluated_expectations": 8,
+        "successful_expectations": 8,
+        "unsuccessful_expectations": 0,
+        "success_percent": 100.0
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_table_columns_to_match_set",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column_set": [
+                    "id",
+                    "product",
+                    "region",
+                    "amount",
+                    "sale_date",
+                    "quantity",
+                    "discount"
+                ]
+            },
+            "result": {
+                "observed_value": [
+                    "amount",
+                    "discount",
+                    "id",
+                    "product",
+                    "quantity",
+                    "region",
+                    "sale_date"
+                ]
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "id"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "id"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "product"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "amount",
+                "min_value": 0.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "quantity",
+                "min_value": 1.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "discount",
+                "min_value": 0.0,
+                "max_value": 1.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_match_regex",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "sale_date",
+                "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        }
+    ],
+    "result_url": null
+}</pre
+    >
+
+    <h2>Injected Error Validation Details</h2>
+    <pre>
+{
+    "success": false,
+    "statistics": {
+        "evaluated_expectations": 8,
+        "successful_expectations": 5,
+        "unsuccessful_expectations": 3,
+        "success_percent": 62.5
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_table_columns_to_match_set",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column_set": [
+                    "id",
+                    "product",
+                    "region",
+                    "amount",
+                    "sale_date",
+                    "quantity",
+                    "discount"
+                ]
+            },
+            "result": {
+                "observed_value": [
+                    "amount",
+                    "discount",
+                    "id",
+                    "product",
+                    "quantity",
+                    "region",
+                    "sale_date"
+                ]
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "success": false,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "id"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 1,
+                "unexpected_percent": 50.0,
+                "partial_unexpected_list": [
+                    null
+                ],
+                "partial_unexpected_counts": [
+                    {
+                        "value": null,
+                        "count": 1
+                    }
+                ],
+                "partial_unexpected_index_list": [
+                    0
+                ]
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "id"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 1,
+                "missing_percent": 50.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "product"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": false,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "amount",
+                "min_value": 0.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 1,
+                "unexpected_percent": 50.0,
+                "partial_unexpected_list": [
+                    -45000
+                ],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 50.0,
+                "unexpected_percent_nonmissing": 50.0,
+                "partial_unexpected_counts": [
+                    {
+                        "value": -45000,
+                        "count": 1
+                    }
+                ],
+                "partial_unexpected_index_list": [
+                    1
+                ]
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "quantity",
+                "min_value": 1.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "success": false,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "discount",
+                "min_value": 0.0,
+                "max_value": 1.0
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 1,
+                "unexpected_percent": 50.0,
+                "partial_unexpected_list": [
+                    1.5
+                ],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 50.0,
+                "unexpected_percent_nonmissing": 50.0,
+                "partial_unexpected_counts": [
+                    {
+                        "value": 1.5,
+                        "count": 1
+                    }
+                ],
+                "partial_unexpected_index_list": [
+                    0
+                ]
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_match_regex",
+            "success": true,
+            "kwargs": {
+                "batch_id": "sales_governance_source-sales_data_asset",
+                "column": "sale_date",
+                "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "result": {
+                "element_count": 2,
+                "unexpected_count": 0,
+                "unexpected_percent": 0.0,
+                "partial_unexpected_list": [],
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "unexpected_percent_total": 0.0,
+                "unexpected_percent_nonmissing": 0.0,
+                "partial_unexpected_counts": [],
+                "partial_unexpected_index_list": []
+            }
+        }
+    ],
+    "result_url": null
+}</pre
+    >
+  </body>
+</html>
