@@ -1,0 +1,79 @@
+contract:
+  name: sales_data_contract
+  version: "1.0"
+  producer: Data Analyst
+  consumer: BI Dashboard
+  description: Sales dataset quality and usage requirements
+
+  dataset:
+    file: sales_data.csv
+    format: CSV
+    expected_columns:
+      - id
+      - product
+      - region
+      - amount
+      - sale_date
+      - quantity
+      - discount
+
+  quality_rules:
+    id:
+      type: integer
+      required: true
+      unique: true
+
+    product:
+      type: string
+      required: true
+
+    region:
+      type: string
+      required: true
+
+    amount:
+      type: number
+      required: true
+      minimum: 0
+
+    sale_date:
+      type: date
+      required: true
+      format: YYYY-MM-DD
+
+    quantity:
+      type: integer
+      required: true
+      minimum: 1
+
+    discount:
+      type: number
+      required: true
+      minimum: 0
+      maximum: 1
+
+  privacy:
+    classification: Internal
+    pii_detected: false
+    fields:
+      id:
+        classification: Internal
+        protection: Restrict access if linkable to a person
+      product:
+        classification: Internal
+      region:
+        classification: Internal
+      amount:
+        classification: Internal
+      sale_date:
+        classification: Internal
+      quantity:
+        classification: Internal
+      discount:
+        classification: Internal
+
+  delivery:
+    format: CSV
+    consumer: BI Dashboard
+    validation_required: true
+    reject_invalid_records: true
