@@ -1,9 +1,11 @@
 ﻿# Week 3 Day 1 - Power BI Fundamentals
 
 ## Project
+
 IndiaTech SME Forum - Survey Analysis
 
 ## Tool Used
+
 Microsoft Power BI Desktop
 
 ## Report Pages
@@ -30,4 +32,5 @@ Microsoft Power BI Desktop
    - State and Sector slicers
 
 ## Deliverable
+
 week-3-day-1-report.pbix
